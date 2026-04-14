@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior: smooth;">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Senior Product Designer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'deep-teal': '#0B2B2B',
+            'accent-purple': {
+              '500': '#7F3DFF',
+            },
+            'accent-cyan': {
+              '400': '#00F5FF',
+            },
+            'accent-green': {
+              '400': '#B9FF66',
+            },
+            'accent-rose': {
+              '500': '#FF006E',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          animation: {
+            'background-pan': 'background-pan 10s ease-in-out infinite',
+            'typewriter': 'typewriter 2s steps(44) 1s 1 normal both, blinkTextCursor 500ms steps(44) infinite normal',
+            'subtle-bob': 'subtle-bob 4s ease-in-out infinite',
+            'spin-slow': 'spin 20s linear infinite',
+            'morph-1': 'morph-drift-1 10s ease-in-out infinite',
+            'morph-2': 'morph-drift-2 12s ease-in-out infinite alternate',
+            'morph-3': 'morph-drift-3 9s ease-in-out infinite',
+            'cardGlow': 'cardGlow 1.5s ease-in-out infinite alternate',
+            'fade-in': 'fade-in 0.3s ease-out forwards',
+            'slide-up-fade': 'slide-up-fade 0.4s ease-out forwards',
+          },
+          keyframes: {
+            'background-pan': {
+              '0%': { backgroundPosition: '0% 50%' },
+              '50%': { backgroundPosition: '100% 50%' },
+              '100%': { backgroundPosition: '0% 50%' },
+            },
+            'typewriter': {
+                from: { width: '0' },
+                to: { width: '100%' }
+            },
+            'blinkTextCursor': {
+                from: { 'border-right-color': 'rgba(0, 245, 255, 0.75)' },
+                to: { 'border-right-color': 'transparent' }
+            },
+            'subtle-bob': {
+              '0%, 100%': { transform: 'translateY(-5%)' },
+              '50%': { transform: 'translateY(5%)' },
+            },
+            'morph-drift-1': { // Triangle
+              '0%, 100%': { transform: 'translate(0, 0) scale(1)', clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)' },
+              '50%': { transform: 'translate(50px, -30px) scale(1.1)', clipPath: 'polygon(50% 10%, 10% 90%, 90% 90%)' },
+            },
+            'morph-drift-2': { // Circle
+              '0%, 100%': { transform: 'translate(0, 0) scale(1)', clipPath: 'circle(50% at 50% 50%)' },
+              '50%': { transform: 'translate(-40px, 40px) scale(0.9)', clipPath: 'circle(45% at 50% 50%)' },
+            },
+            'morph-drift-3': { // Square
+              '0%, 100%': { transform: 'translate(0, 0) scale(1)', clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0% 100%)' },
+              '50%': { transform: 'translate(30px, 20px) scale(1.05)', clipPath: 'polygon(10% 10%, 90% 10%, 90% 90%, 10% 90%)' },
+            },
+            'cardGlow': {
+              'from': { 
+                boxShadow: '0 0 12px rgba(0, 245, 255, 0.3)',
+                filter: 'brightness(1)' 
+              },
+              'to': { 
+                boxShadow: '0 0 24px rgba(0, 245, 255, 0.7)',
+                filter: 'brightness(1.1)'
+              },
+            },
+            'fade-in': { 'from': { opacity: '0' }, 'to': { opacity: '1' } },
+            'slide-up-fade': { 'from': { opacity: '0', transform: 'translateY(20px) scale(0.95)' }, 'to': { opacity: '1', transform: 'translateY(0) scale(1)' } },
+          }
+        }
+      }
+    }
+    </script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <!-- recharts needs d3 as a dependency -->
+    <script src="https://unpkg.com/d3@7.9.0/dist/d3.min.js"></script>
+    <script src="https://unpkg.com/recharts@2.12.7/umd/Recharts.min.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-white">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
